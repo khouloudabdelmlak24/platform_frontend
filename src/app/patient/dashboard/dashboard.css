@@ -116,3 +116,12 @@ th {
   background: #ffebee;
   color: #c62828;
 }
+.my-risk { padding: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+.my-risk-main { display: flex; align-items: center; gap: 20px; }
+.my-risk-score { font-size: 40px; font-weight: bold; }
+.my-risk-badge { padding: 6px 14px; border-radius: 16px; font-weight: bold; color: #fff; }
+.my-risk-low { background: #2e7d32; }
+.my-risk-moderate { background: #ef8f00; }
+.my-risk-high { background: #c62828; }
+.my-risk-date { color: #666; font-size: 13px; }
+.my-risk-disclaimer { margin-top: 12px; font-size: 12px; color: #666; }

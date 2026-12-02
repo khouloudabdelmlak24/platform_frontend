@@ -22,6 +22,56 @@
   </section>
 
   <section *ngIf="profile">
+      <section *ngIf="profile">
+    <h2>Mon niveau de risque cardiovasculaire</h2>
+
+    <p *ngIf="!riskLoaded">Chargement...</p>
+    <p class="error" *ngIf="riskError">{{ riskError }}</p>
+    <p *ngIf="riskLoaded && !riskError && !latestRisk">
+      Aucune évaluation pour le moment. Votre médecin lancera une évaluation à partir de vos mesures.
+    </p>
+
+    <div class="my-risk" *ngIf="latestRisk as r">
+      <div class="my-risk-main">
+        <span class="my-risk-score">{{ percent(r.riskScore) }}%</span>
+        <span class="my-risk-badge"
+              [class.my-risk-low]="r.riskLevel === 'LOW'"
+              [class.my-risk-moderate]="r.riskLevel === 'MODERATE'"
+              [class.my-risk-high]="r.riskLevel === 'HIGH'">
+          {{ levelText(r.riskLevel) }}
+        </span>
+      </div>
+      <p class="my-risk-date">Évaluation du {{ r.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p>{{ levelMessage(r.riskLevel) }}</p>
+
+      <p *ngIf="decreasingFactors.length > 0">
+        <strong>Ce qui joue en votre faveur :</strong> {{ decreasingFactors.join(', ') }}.
+      </p>
+      <p *ngIf="increasingFactors.length > 0">
+        <strong>Ce qui augmente votre risque :</strong> {{ increasingFactors.join(', ') }}.
+      </p>
+
+      <p class="my-risk-disclaimer">
+        Cette estimation est un outil d'aide à la décision : elle ne remplace pas l'avis de votre médecin.
+      </p>
+
+      <div class="table-wrapper" *ngIf="riskHistory.length > 1">
+        <h3>Mes évaluations précédentes</h3>
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Probabilité</th><th>Niveau</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of riskHistory">
+              <td>{{ a.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ percent(a.riskScore) }}%</td>
+              <td>{{ levelText(a.riskLevel) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
     <h2>Ajouter une mesure</h2>
 
     <form (ngSubmit)="addMeasurement()" class="measure-form">
