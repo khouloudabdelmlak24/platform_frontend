@@ -125,3 +125,14 @@ th {
 .my-risk-high { background: #c62828; }
 .my-risk-date { color: #666; font-size: 13px; }
 .my-risk-disclaimer { margin-top: 12px; font-size: 12px; color: #666; }
+
+.period-switch { display: flex; gap: 8px; margin-bottom: 12px; }
+.period-switch button { width: auto; padding: 6px 14px; border: 1px solid #1976d2; background: #fff; color: #1976d2; border-radius: 16px; cursor: pointer; }
+.period-switch button.active { background: #1976d2; color: #fff; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+.stat-label { font-size: 13px; color: #666; }
+.stat-value { font-size: 26px; font-weight: bold; }
+.stat-unit { font-size: 12px; color: #888; }
+.stat-trend { font-size: 13px; margin-top: 4px; }
+.charts { display: grid; gap: 16px; }

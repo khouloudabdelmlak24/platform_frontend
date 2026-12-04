@@ -22,7 +22,6 @@
   </section>
 
   <section *ngIf="profile">
-      <section *ngIf="profile">
     <h2>Mon niveau de risque cardiovasculaire</h2>
 
     <p *ngIf="!riskLoaded">Chargement...</p>
@@ -72,6 +71,57 @@
       </div>
     </div>
   </section>
+
+  <section *ngIf="profile">
+    <h2>Mon évolution</h2>
+
+    <div class="period-switch">
+      <button type="button" [class.active]="period === 7" (click)="setPeriod(7)">7 jours</button>
+      <button type="button" [class.active]="period === 30" (click)="setPeriod(30)">30 jours</button>
+      <button type="button" [class.active]="period === 0" (click)="setPeriod(0)">Tout</button>
+    </div>
+
+    <p class="error" *ngIf="statsError">{{ statsError }}</p>
+    <p *ngIf="stats && stats.count === 0">Aucune mesure sur cette période.</p>
+
+    <div class="stats-grid" *ngIf="stats && stats.count > 0">
+      <div class="stat-card">
+        <span class="stat-label">Tension moyenne</span>
+        <span class="stat-value">{{ stats.avgSystolic }}/{{ stats.avgDiastolic }}</span>
+        <span class="stat-unit">mmHg</span>
+        <span class="stat-trend">{{ trendArrow(stats.systolicTrend) }} {{ trendLabel(stats.systolicTrend) }}</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Poids moyen</span>
+        <span class="stat-value">{{ stats.avgWeight ?? '—' }}</span>
+        <span class="stat-unit">kg</span>
+        <span class="stat-trend">{{ trendArrow(stats.weightTrend) }} {{ trendLabel(stats.weightTrend) }}</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">IMC moyen</span>
+        <span class="stat-value">{{ stats.avgBmi ?? '—' }}</span>
+        <span class="stat-unit">&nbsp;</span>
+        <span class="stat-trend">{{ trendArrow(stats.bmiTrend) }} {{ trendLabel(stats.bmiTrend) }}</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Mesures</span>
+        <span class="stat-value">{{ stats.count }}</span>
+        <span class="stat-unit">sur la période</span>
+        <span class="stat-trend">Tension max : {{ stats.maxSystolic }}/{{ stats.maxDiastolic }}</span>
+      </div>
+    </div>
+
+    <div class="charts">
+      <app-line-chart title="Tension artérielle" unit="mmHg" [labels]="chartLabels" [series]="bpSeries"></app-line-chart>
+      <app-line-chart title="Poids" unit="kg" [labels]="chartLabels" [series]="weightSeries"></app-line-chart>
+      <app-line-chart title="IMC" [labels]="chartLabels" [series]="bmiSeries"></app-line-chart>
+    </div>
+  </section>
+
+  <section *ngIf="profile">
     <h2>Ajouter une mesure</h2>
 
     <form (ngSubmit)="addMeasurement()" class="measure-form">
@@ -86,12 +136,12 @@
       </div>
 
       <div class="field">
-        <label for="glucose">Glycémie</label>
+        <label for="glucose">Glycémie (g/L)</label>
         <input id="glucose" name="glucose" type="number" step="0.01" [(ngModel)]="bloodGlucose" />
       </div>
 
       <div class="field">
-        <label for="cholesterol">Cholestérol</label>
+        <label for="cholesterol">Cholestérol (g/L)</label>
         <input id="cholesterol" name="cholesterol" type="number" step="0.01" [(ngModel)]="cholesterol" />
       </div>
 
@@ -122,35 +172,35 @@
 
     <div class="table-wrapper" *ngIf="measurements.length > 0">
       <table>
-<thead>
-  <tr>
-    <th>Date</th>
-    <th>Tension</th>
-    <th>Glycémie</th>
-    <th>Cholestérol</th>
-    <th>Poids</th>
-    <th>Taille</th>
-    <th>BMI</th>
-    <th>Risque</th>
-  </tr>
-</thead>
-<tbody>
-  <tr *ngFor="let m of measurements">
-    <td>{{ m.measurementDate | date:'dd/MM/yyyy HH:mm' }}</td>
-    <td>{{ m.systolicPressure }}/{{ m.diastolicPressure }}</td>
-    <td>{{ m.bloodGlucose ?? '—' }}</td>
-    <td>{{ m.cholesterol ?? '—' }}</td>
-    <td>{{ m.weight ?? '—' }}</td>
-    <td>{{ m.height ?? '—' }}</td>
-    <td>{{ m.bmi != null ? (m.bmi | number:'1.1-1') : '—' }}</td>
-    <td>
-      <span *ngIf="m.riskLevel" class="risk-badge" [ngClass]="'risk-' + m.riskLevel.toLowerCase()">
-        {{ m.riskLevel }}
-      </span>
-      <span *ngIf="!m.riskLevel">—</span>
-    </td>
-  </tr>
-</tbody>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Tension</th>
+            <th>Glycémie</th>
+            <th>Cholestérol</th>
+            <th>Poids</th>
+            <th>Taille</th>
+            <th>BMI</th>
+            <th>Risque</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of measurements">
+            <td>{{ m.measurementDate | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ m.systolicPressure }}/{{ m.diastolicPressure }}</td>
+            <td>{{ m.bloodGlucose ?? '—' }}</td>
+            <td>{{ m.cholesterol ?? '—' }}</td>
+            <td>{{ m.weight ?? '—' }}</td>
+            <td>{{ m.height ?? '—' }}</td>
+            <td>{{ m.bmi != null ? (m.bmi | number:'1.1-1') : '—' }}</td>
+            <td>
+              <span *ngIf="m.riskLevel" class="risk-badge" [ngClass]="'risk-' + m.riskLevel.toLowerCase()">
+                {{ m.riskLevel }}
+              </span>
+              <span *ngIf="!m.riskLevel">—</span>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
   </section>

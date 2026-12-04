@@ -6,6 +6,9 @@ import { HttpClient } from '@angular/common/http';
 import { Auth } from '../../core/services/auth';
 import { RiskAssessmentService } from '../../core/services/risk-assessment';
 import { RiskAssessment } from '../../core/models/risk.model';
+import { MeasurementStatsService } from '../../core/services/measurement-stats';
+import { MeasurementStats } from '../../core/models/stats.model';
+import { ChartSeries, LineChart } from '../../shared/line-chart/line-chart';
 
 interface Measurement {
   id: number;
@@ -53,7 +56,7 @@ const LEVEL_MESSAGES: Record<string, string> = {
 @Component({
   selector: 'app-patient-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, LineChart],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -73,6 +76,15 @@ export class Dashboard implements OnInit {
   riskLoaded = false;
   riskError = '';
 
+  // --- Mon évolution (graphiques et statistiques) ---
+  period: 7 | 30 | 0 = 30;          // 0 = toutes les mesures
+  stats: MeasurementStats | null = null;
+  statsError = '';
+  chartLabels: string[] = [];
+  bpSeries: ChartSeries[] = [];
+  weightSeries: ChartSeries[] = [];
+  bmiSeries: ChartSeries[] = [];
+
   // Champs du formulaire d'ajout
   systolicPressure: number | null = null;
   diastolicPressure: number | null = null;
@@ -90,6 +102,7 @@ export class Dashboard implements OnInit {
     private router: Router,
     private http: HttpClient,
     private riskService: RiskAssessmentService,
+    private statsService: MeasurementStatsService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -123,6 +136,7 @@ export class Dashboard implements OnInit {
         );
         this.measurementsError = '';
         this.cdr.detectChanges();
+        this.refreshEvolution();
       },
       error: (err) => {
         this.measurementsError = 'Erreur ' + err.status + ' : ' + (err.error?.message ?? err.statusText ?? 'inconnue');
@@ -150,6 +164,86 @@ export class Dashboard implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  // --- Évolution : graphiques et statistiques ---
+  setPeriod(days: 7 | 30 | 0): void {
+    this.period = days;
+    this.refreshEvolution();
+  }
+
+  refreshEvolution(): void {
+    const cutoff = this.period > 0 ? Date.now() - this.period * 86400000 : 0;
+
+    // Ordre chronologique (de la plus ancienne à la plus récente) pour les courbes
+    const list = this.measurements
+      .filter(m => new Date(m.measurementDate).getTime() >= cutoff)
+      .reverse();
+
+    this.chartLabels = list.map(m => this.shortDate(m.measurementDate));
+    this.bpSeries = [
+      { name: 'Systolique', color: '#c62828', values: list.map(m => m.systolicPressure) },
+      { name: 'Diastolique', color: '#1565c0', values: list.map(m => m.diastolicPressure) }
+    ];
+    this.weightSeries = [
+      { name: 'Poids', color: '#2e7d32', values: list.map(m => m.weight) }
+    ];
+    this.bmiSeries = [
+      { name: 'IMC', color: '#6a1b9a', values: list.map(m => m.bmi) }
+    ];
+    this.cdr.detectChanges();
+
+    this.loadStats();
+  }
+
+  loadStats(): void {
+    if (!this.profile) {
+      return;
+    }
+    const from = this.period > 0
+      ? this.dateParam(new Date(Date.now() - this.period * 86400000))
+      : undefined;
+
+    this.statsService.getStats(this.profile.id, from).subscribe({
+      next: (s) => {
+        this.stats = s;
+        this.statsError = '';
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        this.statsError = 'Erreur ' + err.status + ' : impossible de charger les statistiques.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private shortDate(iso: string): string {
+    const d = new Date(iso);
+    return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  private dateParam(d: Date): string {
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
+  trendArrow(trend: string | null | undefined): string {
+    switch (trend) {
+      case 'UP': return '↑';
+      case 'DOWN': return '↓';
+      case 'STABLE': return '→';
+      default: return '—';
+    }
+  }
+
+  trendLabel(trend: string | null | undefined): string {
+    switch (trend) {
+      case 'UP': return 'En hausse';
+      case 'DOWN': return 'En baisse';
+      case 'STABLE': return 'Stable';
+      default: return 'Pas assez de données';
+    }
   }
 
   addMeasurement(): void {

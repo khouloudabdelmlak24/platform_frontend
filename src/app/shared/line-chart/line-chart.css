@@ -1,0 +1,9 @@
+.chart { padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.chart h3 { margin: 0 0 8px 0; font-size: 16px; }
+.chart-unit { font-weight: normal; color: #666; font-size: 13px; }
+.chart-empty { color: #666; font-size: 14px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.grid { stroke: #e3e3e3; stroke-width: 1; }
+.axis { font-size: 11px; fill: #666; }
+.legend { display: flex; gap: 16px; margin-top: 6px; font-size: 13px; color: #444; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }

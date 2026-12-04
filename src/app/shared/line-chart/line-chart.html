@@ -1,0 +1,31 @@
+<div class="chart">
+  <h3 *ngIf="title">{{ title }}<span class="chart-unit" *ngIf="unit"> ({{ unit }})</span></h3>
+
+  <p *ngIf="!hasData" class="chart-empty">Pas encore assez de mesures pour afficher ce graphique.</p>
+
+  <svg *ngIf="hasData" class="chart-svg" role="img"
+       [attr.viewBox]="'0 0 ' + width + ' ' + height"
+       [attr.aria-label]="title">
+
+    <g *ngFor="let g of gridLines">
+      <line class="grid" [attr.x1]="left" [attr.x2]="width - right" [attr.y1]="g.y" [attr.y2]="g.y"></line>
+      <text class="axis" text-anchor="end" [attr.x]="left - 6" [attr.y]="g.y + 4">{{ g.label }}</text>
+    </g>
+
+    <text *ngFor="let t of xTicks" class="axis" text-anchor="middle"
+          [attr.x]="t.x" [attr.y]="height - 10">{{ t.label }}</text>
+
+    <g *ngFor="let s of series">
+      <polyline fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+                [attr.points]="points(s)" [attr.stroke]="s.color"></polyline>
+      <circle *ngFor="let d of dots(s)" r="3.5"
+              [attr.cx]="d.x" [attr.cy]="d.y" [attr.fill]="s.color">
+        <title>{{ d.tip }}</title>
+      </circle>
+    </g>
+  </svg>
+
+  <div class="legend" *ngIf="hasData && series.length > 1">
+    <span *ngFor="let s of series"><i [style.background]="s.color"></i>{{ s.name }}</span>
+  </div>
+</div>
