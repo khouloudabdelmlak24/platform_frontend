@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Auth } from '../../core/services/auth';
+import { AlertCenter } from '../../shared/alert-center/alert-center';
 import { RiskAssessmentService } from '../../core/services/risk-assessment';
 import { PatientRiskSummary, RiskAssessment, RiskFactor } from '../../core/models/risk.model';
 
@@ -40,7 +41,7 @@ const LEVEL_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-doctor-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,AlertCenter],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })

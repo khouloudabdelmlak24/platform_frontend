@@ -1,0 +1,11 @@
+.lifestyle-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; }
+.lifestyle-form .hint { grid-column: 1 / -1; margin: 0; padding: 10px 12px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; font-size: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 14px; }
+.field.checkbox { justify-content: center; }
+.field.checkbox label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.field input[type="text"], .field input[type="number"], .field select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+.error { grid-column: 1 / -1; margin: 0; color: #c62828; }
+.success { grid-column: 1 / -1; margin: 0; color: #2e7d32; }
+button[type="submit"] { grid-column: 1 / -1; padding: 10px; border: none; border-radius: 6px; background: #1976d2; color: #fff; font-size: 15px; cursor: pointer; }
+button[type="submit"]:disabled { opacity: 0.6; cursor: default; }

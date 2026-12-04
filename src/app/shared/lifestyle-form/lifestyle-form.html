@@ -1,0 +1,51 @@
+<form (ngSubmit)="save()" class="lifestyle-form">
+
+  <p class="hint" *ngIf="loaded && !configured">
+    Vous n'avez pas encore renseigné votre mode de vie. Ces informations permettent d'affiner vos conseils.
+  </p>
+
+  <div class="field checkbox">
+    <label>
+      <input type="checkbox" name="smoking" [(ngModel)]="smoking" />
+      Je fume
+    </label>
+  </div>
+
+  <div class="field">
+    <label for="activity">Activité physique</label>
+    <select id="activity" name="activity" [(ngModel)]="physicalActivity">
+      <option value="">Non précisé</option>
+      <option value="LOW">Faible (plutôt sédentaire)</option>
+      <option value="MODERATE">Modérée</option>
+      <option value="HIGH">Élevée (sport régulier)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="alcohol">Consommation d'alcool</label>
+    <select id="alcohol" name="alcohol" [(ngModel)]="alcoholConsumption">
+      <option value="">Non précisé</option>
+      <option value="NONE">Aucune</option>
+      <option value="OCCASIONAL">Occasionnelle</option>
+      <option value="REGULAR">Régulière</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="diet">Alimentation</label>
+    <input id="diet" name="diet" type="text" maxlength="255" placeholder="Ex : équilibrée, riche en sel..."
+           [(ngModel)]="diet" />
+  </div>
+
+  <div class="field">
+    <label for="sleep">Sommeil (heures par nuit)</label>
+    <input id="sleep" name="sleep" type="number" step="0.5" min="0" max="24" [(ngModel)]="sleepDuration" />
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p class="success" *ngIf="success">{{ success }}</p>
+
+  <button type="submit" [disabled]="isSaving">
+    {{ isSaving ? 'Enregistrement...' : 'Enregistrer mon mode de vie' }}
+  </button>
+</form>

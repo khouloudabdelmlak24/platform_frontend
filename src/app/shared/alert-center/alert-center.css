@@ -1,0 +1,25 @@
+.alert-center { padding: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.alert-header { display: flex; justify-content: space-between; align-items: center; }
+.alert-header h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+.pending-badge { display: inline-block; min-width: 24px; padding: 2px 8px; border-radius: 12px; background: #c62828; color: #fff; font-size: 14px; text-align: center; }
+.refresh { padding: 6px 12px; border: 1px solid #1976d2; background: #fff; color: #1976d2; border-radius: 6px; cursor: pointer; }
+.filters { display: flex; gap: 8px; margin: 12px 0; }
+.filters button { padding: 6px 14px; border: 1px solid #1976d2; background: #fff; color: #1976d2; border-radius: 16px; cursor: pointer; }
+.filters button.active { background: #1976d2; color: #fff; }
+.error { color: #c62828; }
+.empty { color: #555; }
+.alert-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.alert-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; border-left: 6px solid #999; background: #fafafa; }
+.alert-item.sev-critical { border-left-color: #c62828; background: #fdecea; }
+.alert-item.sev-warning { border-left-color: #ef8f00; background: #fff4e5; }
+.alert-item.sev-info { border-left-color: #1976d2; background: #e8f1fb; }
+.alert-item.done { opacity: 0.65; }
+.alert-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sev-badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; color: #fff; background: #999; }
+.sev-critical .sev-badge { background: #c62828; }
+.sev-warning .sev-badge { background: #ef8f00; }
+.sev-info .sev-badge { background: #1976d2; }
+.alert-date { color: #666; font-size: 13px; }
+.alert-message { margin: 6px 0 0 0; }
+.alert-done { margin: 4px 0 0 0; color: #2e7d32; font-size: 13px; }
+.ack { padding: 8px 14px; border: none; border-radius: 6px; background: #2e7d32; color: #fff; cursor: pointer; white-space: nowrap; }

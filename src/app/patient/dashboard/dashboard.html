@@ -121,6 +121,10 @@
     </div>
   </section>
 
+    <section *ngIf="profile">
+    <h2>Mon mode de vie</h2>
+    <app-lifestyle-form [patientId]="profile.id"></app-lifestyle-form>
+  </section>
   <section *ngIf="profile">
     <h2>Ajouter une mesure</h2>
 

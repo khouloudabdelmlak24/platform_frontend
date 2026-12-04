@@ -1,0 +1,45 @@
+<div class="alert-center">
+
+  <div class="alert-header">
+    <h2>
+      Centre d'alertes
+      <span class="pending-badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+    </h2>
+    <button type="button" class="refresh" (click)="reload()">Actualiser</button>
+  </div>
+
+  <div class="filters">
+    <button type="button" [class.active]="filter === 'pending'" (click)="setFilter('pending')">À traiter</button>
+    <button type="button" [class.active]="filter === 'done'" (click)="setFilter('done')">Traitées</button>
+    <button type="button" [class.active]="filter === 'all'" (click)="setFilter('all')">Toutes</button>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <p *ngIf="loading && alerts.length === 0">Chargement...</p>
+  <p class="empty" *ngIf="!loading && !error && alerts.length === 0">
+    {{ filter === 'pending' ? 'Aucune alerte à traiter 🎉' : 'Aucune alerte.' }}
+  </p>
+
+  <ul class="alert-list" *ngIf="alerts.length > 0">
+    <li *ngFor="let a of alerts" class="alert-item"
+        [class.sev-critical]="a.severity === 'CRITICAL'"
+        [class.sev-warning]="a.severity === 'WARNING'"
+        [class.sev-info]="a.severity === 'INFO'"
+        [class.done]="a.acknowledged">
+
+      <div class="alert-body">
+        <div class="alert-top">
+          <span class="sev-badge">{{ severityLabel(a.severity) }}</span>
+          <strong>{{ patientLabel(a.patientId) }}</strong>
+          <span class="alert-date">{{ a.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <p class="alert-message">{{ a.message }}</p>
+        <p class="alert-done" *ngIf="a.acknowledged && a.acknowledgedAt">
+          Traitée le {{ a.acknowledgedAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+      </div>
+
+      <button type="button" class="ack" *ngIf="!a.acknowledged" (click)="acknowledge(a)">Acquitter</button>
+    </li>
+  </ul>
+</div>
