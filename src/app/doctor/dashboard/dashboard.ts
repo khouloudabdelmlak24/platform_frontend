@@ -41,13 +41,14 @@ const LEVEL_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-doctor-dashboard',
   standalone: true,
-  imports: [CommonModule,AlertCenter],
+  imports: [CommonModule, AlertCenter],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class DashboardComponent implements OnInit {
 
   patients: PatientItem[] = [];
+  patientNames: Record<number, string> = {};
   isLoading = true;
   errorMessage = '';
 
@@ -85,6 +86,9 @@ export class DashboardComponent implements OnInit {
     this.http.get<PatientItem[]>('http://localhost:8082/api/patients').subscribe({
       next: (data) => {
         this.patients = data;
+        this.patientNames = Object.fromEntries(
+          data.map(p => [p.id, p.firstName + ' ' + p.lastName])
+        );
         this.isLoading = false;
         this.cdr.detectChanges();
       },

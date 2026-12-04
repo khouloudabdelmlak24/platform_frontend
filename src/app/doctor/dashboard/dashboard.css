@@ -91,3 +91,9 @@ th {
 
 .disclaimer { margin-top: 16px; font-size: 12px; color: #666; }
 .stat-danger .stat-number { color: #c62828; }
+
+.badge { display: inline-block; white-space: nowrap; }
+.alert-section { margin-bottom: 24px; }
+
+.badge { display: inline-block; white-space: nowrap; }
+.alert-section { margin-bottom: 24px; }
