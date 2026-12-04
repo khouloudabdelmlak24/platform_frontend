@@ -1,0 +1,44 @@
+<div class="advice">
+
+  <div class="block">
+    <div class="block-header">
+      <h3>Mes conseils</h3>
+      <button type="button" (click)="refresh()" [disabled]="refreshing">
+        {{ refreshing ? 'Mise à jour...' : 'Actualiser mes conseils' }}
+      </button>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p *ngIf="!loaded">Chargement...</p>
+
+    <ol class="advice-list" *ngIf="recommendations.length > 0">
+      <li *ngFor="let r of recommendations">{{ r.content }}</li>
+    </ol>
+
+    <p class="disclaimer">
+      Ces conseils sont généraux et calculés à partir de vos dernières mesures et de votre mode de vie.
+      Ils ne remplacent pas l'avis de votre médecin.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>Mes dernières alertes</h3>
+
+    <p class="error" *ngIf="alertsError">{{ alertsError }}</p>
+    <p *ngIf="!alertsError && alerts.length === 0">Aucune alerte pour le moment.</p>
+
+    <ul class="alert-list" *ngIf="alerts.length > 0">
+      <li *ngFor="let a of alerts"
+          [class.sev-critical]="a.severity === 'CRITICAL'"
+          [class.sev-warning]="a.severity === 'WARNING'"
+          [class.sev-info]="a.severity === 'INFO'">
+        <div class="alert-top">
+          <span class="sev-badge">{{ severityLabel(a.severity) }}</span>
+          <span class="alert-date">{{ a.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span class="alert-seen" *ngIf="a.acknowledged">✔ Vue par votre médecin</span>
+        </div>
+        <p class="alert-message">{{ a.message }}</p>
+      </li>
+    </ul>
+  </div>
+</div>

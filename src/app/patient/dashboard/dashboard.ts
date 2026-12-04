@@ -10,6 +10,7 @@ import { MeasurementStatsService } from '../../core/services/measurement-stats';
 import { MeasurementStats } from '../../core/models/stats.model';
 import { ChartSeries, LineChart } from '../../shared/line-chart/line-chart';
 import { LifestyleForm } from '../../shared/lifestyle-form/lifestyle-form';
+import { MyAdvice } from '../../shared/my-advice/my-advice';
 
 interface Measurement {
   id: number;
@@ -57,8 +58,7 @@ const LEVEL_MESSAGES: Record<string, string> = {
 @Component({
   selector: 'app-patient-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, LineChart, LifestyleForm],
-  templateUrl: './dashboard.html',
+  imports: [CommonModule, FormsModule, LineChart, LifestyleForm, MyAdvice],  templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {

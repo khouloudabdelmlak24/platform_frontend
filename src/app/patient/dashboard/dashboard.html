@@ -72,6 +72,11 @@
     </div>
   </section>
 
+    <section *ngIf="profile">
+    <h2>Mes conseils et alertes</h2>
+    <app-my-advice [patientId]="profile.id"></app-my-advice>
+  </section>
+  
   <section *ngIf="profile">
     <h2>Mon évolution</h2>
 
