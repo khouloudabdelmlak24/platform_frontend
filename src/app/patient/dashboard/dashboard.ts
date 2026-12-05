@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Auth } from '../../core/services/auth';
+import { ReportButton } from '../../shared/report-button/report-button';
 import { RiskAssessmentService } from '../../core/services/risk-assessment';
 import { RiskAssessment } from '../../core/models/risk.model';
 import { MeasurementStatsService } from '../../core/services/measurement-stats';
@@ -58,7 +59,7 @@ const LEVEL_MESSAGES: Record<string, string> = {
 @Component({
   selector: 'app-patient-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, LineChart, LifestyleForm, MyAdvice],  templateUrl: './dashboard.html',
+  imports: [CommonModule, FormsModule, LineChart, LifestyleForm, MyAdvice,ReportButton],  templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {

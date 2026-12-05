@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ReportButton } from '../../shared/report-button/report-button';
 import { HttpClient } from '@angular/common/http';
 import { Auth } from '../../core/services/auth';
 import { AlertCenter } from '../../shared/alert-center/alert-center';
@@ -41,7 +42,7 @@ const LEVEL_LABELS: Record<string, string> = {
 @Component({
   selector: 'app-doctor-dashboard',
   standalone: true,
-  imports: [CommonModule, AlertCenter],
+  imports: [CommonModule, AlertCenter, ReportButton],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })

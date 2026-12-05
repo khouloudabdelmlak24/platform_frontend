@@ -4,9 +4,9 @@
     <button (click)="logout()">Déconnexion</button>
   </header>
 
-    <section class="alert-section">
-   <app-alert-center [patientNames]="patientNames"></app-alert-center>
-    </section>
+  <section class="alert-section">
+    <app-alert-center [patientNames]="patientNames"></app-alert-center>
+  </section>
 
   <div class="stats">
     <div class="stat-card">
@@ -38,6 +38,7 @@
         <th>Genre</th>
         <th>Dernier risque</th>
         <th>Action</th>
+        <th>Rapport</th>
       </tr>
     </thead>
     <tbody>
@@ -61,6 +62,9 @@
             {{ predictingId === p.id ? 'Calcul...' : 'Prédire le risque' }}
           </button>
           <button class="predict-btn" (click)="openHistory(p)">Historique</button>
+        </td>
+        <td>
+          <app-report-button [patientId]="p.id" label="PDF"></app-report-button>
         </td>
       </tr>
     </tbody>
