@@ -23,42 +23,79 @@
 
   <h2>Journal d'activité (audit logs)</h2>
 
-  <div class="audit-filters">
-    <div class="audit-field">
-      <label for="f-action">Action</label>
-      <select id="f-action" name="f-action"
-              [ngModel]="filterAction"
-              (ngModelChange)="filterAction = $event; applyFilters()">
-        <option value="">Toutes</option>
-        <option *ngFor="let a of actions" [value]="a">{{ a }}</option>
-      </select>
+  <div class="filter-bar">
+    <div class="filter-menu" (click)="$event.stopPropagation()">
+      <button type="button" class="filter-btn"
+              [class.active]="showFilters || activeFilterCount > 0"
+              [attr.aria-expanded]="showFilters"
+              (click)="toggleFilters()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+        Filtres
+        <span class="filter-count" *ngIf="activeFilterCount > 0">{{ activeFilterCount }}</span>
+        <span class="caret">&#9662;</span>
+      </button>
+
+      <div class="filter-panel" *ngIf="showFilters">
+        <div class="panel-field">
+          <label for="f-action">Action</label>
+          <select id="f-action" name="f-action"
+                  [ngModel]="filterAction"
+                  (ngModelChange)="filterAction = $event; applyFilters()">
+            <option value="">Toutes les actions</option>
+            <option *ngFor="let a of actions" [value]="a">{{ a }}</option>
+          </select>
+        </div>
+
+        <div class="panel-field">
+          <label for="f-email">Utilisateur (email)</label>
+          <input id="f-email" name="f-email" type="text" placeholder="ex : patient@ puis Entrée"
+                 [ngModel]="filterEmail"
+                 (ngModelChange)="filterEmail = $event"
+                 (change)="applyFilters()" />
+        </div>
+
+        <div class="panel-field">
+          <span class="panel-title">Période</span>
+          <div class="presets">
+            <button type="button" class="preset" (click)="setPreset(1)">Aujourd'hui</button>
+            <button type="button" class="preset" (click)="setPreset(7)">7 jours</button>
+            <button type="button" class="preset" (click)="setPreset(30)">30 jours</button>
+          </div>
+          <div class="panel-dates">
+            <input id="f-from" name="f-from" type="date" aria-label="Du"
+                   [ngModel]="filterFrom"
+                   (ngModelChange)="filterFrom = $event; applyFilters()" />
+            <input id="f-to" name="f-to" type="date" aria-label="Au"
+                   [ngModel]="filterTo"
+                   (ngModelChange)="filterTo = $event; applyFilters()" />
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="panel-reset" (click)="resetFilters()">Réinitialiser</button>
+          <button type="button" class="panel-close" (click)="closeFilters()">Fermer</button>
+        </div>
+      </div>
     </div>
 
-    <div class="audit-field">
-      <label for="f-email">Email utilisateur</label>
-      <input id="f-email" name="f-email" type="text" placeholder="ex : patient@ (puis Entrée)"
-             [ngModel]="filterEmail"
-             (ngModelChange)="filterEmail = $event"
-             (change)="applyFilters()" />
-    </div>
+    <span class="chip" *ngIf="filterAction">
+      Action : {{ filterAction }}
+      <button type="button" class="chip-x" aria-label="Retirer le filtre action" (click)="clearFilter('action')">&times;</button>
+    </span>
 
-    <div class="audit-field">
-      <label for="f-from">Du</label>
-      <input id="f-from" name="f-from" type="date"
-             [ngModel]="filterFrom"
-             (ngModelChange)="filterFrom = $event; applyFilters()" />
-    </div>
+    <span class="chip" *ngIf="filterEmail.trim()">
+      Utilisateur : {{ filterEmail }}
+      <button type="button" class="chip-x" aria-label="Retirer le filtre utilisateur" (click)="clearFilter('email')">&times;</button>
+    </span>
 
-    <div class="audit-field">
-      <label for="f-to">Au</label>
-      <input id="f-to" name="f-to" type="date"
-             [ngModel]="filterTo"
-             (ngModelChange)="filterTo = $event; applyFilters()" />
-    </div>
+    <span class="chip" *ngIf="filterFrom || filterTo">
+      Période : {{ filterFrom ? (filterFrom | date:'dd/MM/yyyy') : '...' }} &rarr; {{ filterTo ? (filterTo | date:'dd/MM/yyyy') : '...' }}
+      <button type="button" class="chip-x" aria-label="Retirer le filtre période" (click)="clearFilter('dates')">&times;</button>
+    </span>
 
-    <div class="audit-buttons">
-      <button type="button" (click)="resetFilters()">Réinitialiser</button>
-    </div>
+    <button type="button" class="clear-all" *ngIf="activeFilterCount > 0" (click)="resetFilters()">Tout effacer</button>
+
+    <span class="result-count" *ngIf="!logsLoading">{{ totalElements }} entrée(s)</span>
   </div>
 
   <p class="error" *ngIf="logsError">{{ logsError }}</p>

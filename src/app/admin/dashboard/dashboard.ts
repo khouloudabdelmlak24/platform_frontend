@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -54,6 +54,7 @@ export class Dashboard implements OnInit {
   filterEmail = '';
   filterFrom = '';
   filterTo = '';
+  showFilters = false;
 
   // Pagination
   page = 0;
@@ -98,6 +99,69 @@ export class Dashboard implements OnInit {
     this.loadLogs();
   }
 
+  // ---------- Filtres ----------
+
+  get activeFilterCount(): number {
+    return [this.filterAction, this.filterEmail.trim(), this.filterFrom, this.filterTo]
+      .filter(value => !!value).length;
+  }
+
+  toggleFilters(): void {
+    this.showFilters = !this.showFilters;
+  }
+
+  @HostListener('document:click')
+  closeFilters(): void {
+    this.showFilters = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.showFilters = false;
+  }
+
+  setPreset(days: number): void {
+    const to = new Date();
+    const from = new Date();
+    from.setDate(to.getDate() - (days - 1));
+    this.filterFrom = this.toIsoDate(from);
+    this.filterTo = this.toIsoDate(to);
+    this.applyFilters();
+  }
+
+  clearFilter(kind: 'action' | 'email' | 'dates'): void {
+    if (kind === 'action') {
+      this.filterAction = '';
+    } else if (kind === 'email') {
+      this.filterEmail = '';
+    } else {
+      this.filterFrom = '';
+      this.filterTo = '';
+    }
+    this.applyFilters();
+  }
+
+  applyFilters(): void {
+    this.page = 0;
+    this.loadLogs();
+  }
+
+  resetFilters(): void {
+    this.filterAction = '';
+    this.filterEmail = '';
+    this.filterFrom = '';
+    this.filterTo = '';
+    this.page = 0;
+    this.loadLogs();
+  }
+
+  private toIsoDate(date: Date): string {
+    // Format yyyy-MM-dd en heure locale
+    return date.toLocaleDateString('sv-SE');
+  }
+
+  // ---------- Chargement ----------
+
   loadLogs(): void {
     this.logsLoading = true;
     this.logsError = '';
@@ -133,20 +197,6 @@ export class Dashboard implements OnInit {
         this.cdr.detectChanges();
       }
     });
-  }
-
-  applyFilters(): void {
-    this.page = 0;
-    this.loadLogs();
-  }
-
-  resetFilters(): void {
-    this.filterAction = '';
-    this.filterEmail = '';
-    this.filterFrom = '';
-    this.filterTo = '';
-    this.page = 0;
-    this.loadLogs();
   }
 
   previousPage(): void {
