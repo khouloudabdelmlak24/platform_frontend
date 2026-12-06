@@ -6,7 +6,7 @@ import { Lifestyle, LifestyleRequest } from '../models/lifestyle.model';
 @Injectable({ providedIn: 'root' })
 export class LifestyleService {
 
-  private apiUrl = 'http://localhost:8082/api/patients';
+  private apiUrl = '/api/patients';
 
   constructor(private http: HttpClient) {}
 

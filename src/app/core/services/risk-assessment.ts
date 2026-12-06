@@ -1,4 +1,4 @@
-﻿import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PatientRiskSummary, RiskAssessment } from '../models/risk.model';
@@ -7,7 +7,7 @@ import { PatientRiskSummary, RiskAssessment } from '../models/risk.model';
   providedIn: 'root'
 })
 export class RiskAssessmentService {
-  private apiUrl = 'http://localhost:8082/api';
+  private apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 

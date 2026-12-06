@@ -84,7 +84,7 @@ export class DashboardComponent implements OnInit {
 
     this.loadLatestRisks();
 
-    this.http.get<PatientItem[]>('http://localhost:8082/api/patients').subscribe({
+    this.http.get<PatientItem[]>('/api/patients').subscribe({
       next: (data) => {
         this.patients = data;
         this.patientNames = Object.fromEntries(

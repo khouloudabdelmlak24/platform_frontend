@@ -39,7 +39,7 @@ interface Stats {
 })
 export class Dashboard implements OnInit {
 
-  private apiUrl = 'http://localhost:8082/api/admin';
+  private apiUrl = '/api/admin';
 
   stats: Stats | null = null;
   statsError = '';

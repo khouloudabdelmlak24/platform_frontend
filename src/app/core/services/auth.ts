@@ -10,7 +10,7 @@ export type TokenPair = AuthResponse & { refreshToken?: string };
   providedIn: 'root'
 })
 export class Auth {
-  private apiUrl = 'http://localhost:8082/api/auth';
+  private apiUrl = '/api/auth';
 
   // Un seul renouvellement à la fois : plusieurs requêtes qui échouent en même temps partagent le même
   private refreshInFlight$: Observable<TokenPair> | null = null;

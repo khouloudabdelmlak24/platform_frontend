@@ -6,7 +6,7 @@ import { MeasurementStats } from '../models/stats.model';
 @Injectable({ providedIn: 'root' })
 export class MeasurementStatsService {
 
-  private apiUrl = 'http://localhost:8082/api/patients';
+  private apiUrl = '/api/patients';
 
   constructor(private http: HttpClient) {}
 

@@ -41,7 +41,7 @@ export class ReportButton {
     this.error = '';
 
     this.http
-      .get(`http://localhost:8082/api/patients/${this.patientId}/report`, { responseType: 'blob' })
+      .get(`/api/patients/${this.patientId}/report`, { responseType: 'blob' })
       .subscribe({
         next: (blob) => {
           const url = URL.createObjectURL(blob);

@@ -6,7 +6,7 @@ import { Recommendation } from '../models/recommendation.model';
 @Injectable({ providedIn: 'root' })
 export class RecommendationService {
 
-  private apiUrl = 'http://localhost:8082/api/patients';
+  private apiUrl = '/api/patients';
 
   constructor(private http: HttpClient) {}
 

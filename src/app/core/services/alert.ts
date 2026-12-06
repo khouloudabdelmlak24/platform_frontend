@@ -6,7 +6,7 @@ import { PatientAlert } from '../models/alert.model';
 @Injectable({ providedIn: 'root' })
 export class AlertService {
 
-  private apiUrl = 'http://localhost:8082/api';
+  private apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 

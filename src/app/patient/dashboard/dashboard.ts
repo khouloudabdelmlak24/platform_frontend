@@ -64,7 +64,7 @@ const LEVEL_MESSAGES: Record<string, string> = {
 })
 export class Dashboard implements OnInit {
 
-  private apiUrl = 'http://localhost:8082/api/patients';
+  private apiUrl = '/api/patients';
 
   profile: any = null;
   profileError = '';
